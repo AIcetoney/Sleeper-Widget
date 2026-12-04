@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sleeper Widget</string>
+    <string name="matchups_label">Sleeper Matchups</string>
+    <string name="team_label">Sleeper My Team</string>
+    <string name="matchups_desc">Every league\'s score and win chance at a glance</string>
+    <string name="team_desc">Your starters against your opponent\'s, one league at a time</string>
+</resources>
