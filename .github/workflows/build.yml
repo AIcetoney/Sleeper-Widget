@@ -55,7 +55,7 @@ jobs:
           fi
           cp app/build/outputs/apk/release/app-release.apk sleeper-widget.apk
           gh release create "v$VERSION_NAME" sleeper-widget.apk \
-            --title "Sleeper Widget $VERSION_NAME" \
+            --title "SleeperView $VERSION_NAME" \
             --notes "Built from ${GITHUB_SHA::7}: $(git log -1 --pretty=%s)"
 
       # On failure, save the build log to a ci-logs branch so it can be read without signing in to GitHub.

@@ -88,7 +88,7 @@ private fun Settings() {
             .verticalScroll(rememberScrollState()).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        Text("Sleeper Widget", fontSize = 24.sp, fontWeight = FontWeight.Bold)
+        Text("SleeperView", fontSize = 24.sp, fontWeight = FontWeight.Bold)
         Text(
             "Add the Matchups and My Team widgets from your home screen's widget list. " +
                 "Scores refresh every 15 minutes during games; tap the time on a widget to refresh right away.",

@@ -1,4 +1,4 @@
-# Sleeper Widget
+# SleeperView
 
 Personal Android home-screen widgets for Sleeper fantasy football.
 
