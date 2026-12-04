@@ -53,8 +53,8 @@ jobs:
             echo "Build passed, but signing secrets are missing. Add KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS and KEY_PASSWORD under Settings > Secrets and variables > Actions." | tee build.log
             exit 1
           fi
-          cp app/build/outputs/apk/release/app-release.apk "sleeper-widget-$VERSION_NAME.apk"
-          gh release create "v$VERSION_NAME" "sleeper-widget-$VERSION_NAME.apk" \
+          cp app/build/outputs/apk/release/app-release.apk sleeper-widget.apk
+          gh release create "v$VERSION_NAME" sleeper-widget.apk \
             --title "Sleeper Widget $VERSION_NAME" \
             --notes "Built from ${GITHUB_SHA::7}: $(git log -1 --pretty=%s)"
 

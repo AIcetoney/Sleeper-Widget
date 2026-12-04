@@ -15,6 +15,10 @@ Win % is calculated here, not taken from Sleeper: expected final score = points 
 
 ## Install and updates
 
+**Download the latest APK:** https://github.com/AIcetoney/Sleeper-Widget/releases/latest/download/sleeper-widget.apk
+
+Open that link on the phone, then open the downloaded file to install or update.
+
 Every push to `main` builds a signed APK on GitHub Actions and publishes it as a release. Install [Obtainium](https://github.com/ImranR98/Obtainium) on the phone and add this repo's URL to get updates automatically.
 
 Signing uses four repository secrets: `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`. If a build fails, the last 400 lines of its log are saved on the `ci-logs` branch.
