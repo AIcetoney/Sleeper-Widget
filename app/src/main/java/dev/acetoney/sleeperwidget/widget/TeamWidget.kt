@@ -123,6 +123,17 @@ class TeamWidget : GlanceAppWidget() {
                 style = style(winColor(lg.winPct), if (wide) 15.sp else 13.sp, bold = true, align = TextAlign.End),
                 modifier = GlanceModifier.width(if (wide) 52.dp else 42.dp),
             )
+            Box(
+                modifier = GlanceModifier.size(if (wide) 40.dp else 30.dp)
+                    .clickable(actionRunCallback<RefreshAction>()),
+                contentAlignment = Alignment.Center,
+            ) {
+                Image(
+                    ImageProvider(R.drawable.ic_refresh),
+                    contentDescription = "Refresh scores",
+                    modifier = GlanceModifier.size(if (wide) 18.dp else 14.dp),
+                )
+            }
             if (multiple) Arrow(R.drawable.ic_chevron_right, "Next league", 1, wide)
         }
     }
