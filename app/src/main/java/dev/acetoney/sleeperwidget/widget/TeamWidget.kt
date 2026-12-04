@@ -19,7 +19,6 @@ import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.action.actionRunCallback
-import androidx.glance.appwidget.action.actionStartActivity
 import androidx.glance.appwidget.cornerRadius
 import androidx.glance.appwidget.lazy.LazyColumn
 import androidx.glance.appwidget.lazy.items
@@ -83,7 +82,7 @@ class TeamWidget : GlanceAppWidget() {
                 return@Column
             }
             val lg = leagues[((index % leagues.size) + leagues.size) % leagues.size]
-            val open = actionStartActivity(SleeperLinks.intent(ctx, lg.id))
+            val open = openSleeper(lg.id)
 
             Header(lg, nicks, wide, multiple = leagues.size > 1)
             Spacer(GlanceModifier.height(if (wide) 10.dp else 3.dp))
@@ -109,7 +108,7 @@ class TeamWidget : GlanceAppWidget() {
                 style = style(Palette.text, if (wide) 18.sp else 14.sp, bold = true),
                 maxLines = 1,
                 modifier = GlanceModifier.defaultWeight().padding(horizontal = 4.dp)
-                    .clickable(actionStartActivity(SleeperLinks.intent(ctx, lg.id))),
+                    .clickable(openSleeper(lg.id)),
             )
             Text(pts(lg.myPoints), style = style(Palette.text, big, bold = true))
             Spacer(GlanceModifier.width(8.dp))

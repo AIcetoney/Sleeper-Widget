@@ -16,7 +16,6 @@ import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.action.actionRunCallback
-import androidx.glance.appwidget.action.actionStartActivity
 import androidx.glance.appwidget.cornerRadius
 import androidx.glance.appwidget.lazy.GridCells
 import androidx.glance.appwidget.lazy.LazyColumn
@@ -69,7 +68,7 @@ class MatchupsWidget : GlanceAppWidget() {
                 Text(
                     text = if (snap != null && snap.week > 0) "Week ${snap.week}" else "Sleeper",
                     style = style(Palette.text, if (wide) 18.sp else 13.sp, bold = true),
-                    modifier = GlanceModifier.defaultWeight().clickable(actionStartActivity(SleeperLinks.intent(ctx, null))),
+                    modifier = GlanceModifier.defaultWeight().clickable(openSleeper(null)),
                 )
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
@@ -111,7 +110,7 @@ class MatchupsWidget : GlanceAppWidget() {
             Box(modifier = GlanceModifier.fillMaxWidth().height(1.dp).background(Palette.line)) {}
             Row(
                 modifier = GlanceModifier.fillMaxWidth().height(34.dp)
-                    .clickable(actionStartActivity(SleeperLinks.intent(ctx, lg.id))),
+                    .clickable(openSleeper(lg.id)),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
@@ -133,7 +132,7 @@ class MatchupsWidget : GlanceAppWidget() {
         Box(modifier = GlanceModifier.fillMaxWidth().padding(5.dp)) {
             Row(
                 modifier = GlanceModifier.fillMaxWidth().background(Palette.surface).cornerRadius(16.dp).padding(14.dp)
-                    .clickable(actionStartActivity(SleeperLinks.intent(ctx, lg.id))),
+                    .clickable(openSleeper(lg.id)),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(modifier = GlanceModifier.defaultWeight()) {

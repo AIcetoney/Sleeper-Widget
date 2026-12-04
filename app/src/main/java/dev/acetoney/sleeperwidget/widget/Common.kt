@@ -1,13 +1,14 @@
 package dev.acetoney.sleeperwidget.widget
 
 import android.content.Context
-import android.content.Intent
-import android.net.Uri
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.TextUnit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.glance.GlanceId
+import androidx.glance.action.Action
 import androidx.glance.action.ActionParameters
+import androidx.glance.action.actionParametersOf
+import androidx.glance.appwidget.action.actionStartActivity
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
 import androidx.glance.appwidget.action.ActionCallback
 import androidx.glance.appwidget.state.updateAppWidgetState
@@ -18,6 +19,7 @@ import androidx.glance.unit.ColorProvider
 import dev.acetoney.sleeperwidget.data.GameState
 import dev.acetoney.sleeperwidget.data.PlayerSnap
 import dev.acetoney.sleeperwidget.data.Store
+import dev.acetoney.sleeperwidget.ui.OpenSleeperActivity
 import dev.acetoney.sleeperwidget.work.RefreshWorker
 import java.text.DateFormat
 import java.util.Date
@@ -65,21 +67,11 @@ fun playerPoints(p: PlayerSnap): String = when (p.state) {
 fun clockTime(ctx: Context, millis: Long): String =
     if (millis == 0L) "–" else DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(millis))
 
-/** Opens a league in the Sleeper app if it handles league links, else the app, else the website. */
-object SleeperLinks {
-    private const val PKG = "com.sleeperbot"
-
-    fun intent(ctx: Context, leagueId: String?): Intent {
-        val pm = ctx.packageManager
-        val url = leagueId?.let { "https://sleeper.com/leagues/$it" } ?: "https://sleeper.com"
-        if (leagueId != null) {
-            val deep = Intent(Intent.ACTION_VIEW, Uri.parse(url)).setPackage(PKG)
-            if (deep.resolveActivity(pm) != null) return deep.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        }
-        pm.getLaunchIntentForPackage(PKG)?.let { return it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) }
-        return Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-    }
-}
+/** Tap action that opens a league (or Sleeper's home screen when leagueId is null). */
+fun openSleeper(leagueId: String?): Action =
+    actionStartActivity<OpenSleeperActivity>(
+        actionParametersOf(ActionParameters.Key<String>(OpenSleeperActivity.EXTRA_LEAGUE) to (leagueId ?: "")),
+    )
 
 class RefreshAction : ActionCallback {
     override suspend fun onAction(context: Context, glanceId: GlanceId, parameters: ActionParameters) {
