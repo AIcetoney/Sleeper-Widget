@@ -1,13 +1,16 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <!-- S: two stacked bowls; the top bowl's counter doubles as the magnifier lens -->
-    <path android:strokeColor="#4FD1C5" android:strokeWidth="11.5"
-        android:pathData="M66.5,41.5 A12.5,12.5 0 1,0 54,54 M54,54 A12.5,12.5 0 1,1 41.5,66.5" />
-    <!-- gap cut around the handle -->
-    <path android:strokeColor="#12161C" android:strokeWidth="8" android:strokeLineCap="round"
-        android:pathData="M54,52.75 V76.5" />
-    <!-- magnifier neck and handle -->
-    <path android:strokeColor="#F59E5B" android:strokeWidth="2" android:pathData="M54,47.75 V53.75" />
-    <path android:strokeColor="#F59E5B" android:strokeWidth="4.4" android:strokeLineCap="round"
-        android:pathData="M54,55.25 V76.5" />
+    <!-- lens -->
+    <path android:fillColor="#0F2233" android:pathData="M29.5,48.5 a19,19 0 1,0 38,0 a19,19 0 1,0 -38,0" />
+    <!-- handle -->
+    <path android:strokeColor="#E8ECF1" android:strokeWidth="8" android:strokeLineCap="round" android:pathData="M66.53,66.53 L78.91,78.91" />
+    <!-- win ring: teal share and orange share -->
+    <path android:strokeColor="#4FD1C5" android:strokeWidth="8" android:strokeLineCap="round" android:pathData="M48.50,29.50 A19,19 0 1,1 31.14,56.23" />
+    <path android:strokeColor="#F59E5B" android:strokeWidth="8" android:strokeLineCap="round" android:pathData="M29.50,48.50 A19,19 0 0,1 40.77,31.14" />
+    <!-- football -->
+    <group android:rotation="-35" android:pivotX="48.5" android:pivotY="48.5">
+        <path android:fillColor="#E8ECF1" android:pathData="M37.0,48.5 Q48.5,35.0 60.0,48.5 Q48.5,62.0 37.0,48.5 Z" />
+        <path android:strokeColor="#0F2233" android:strokeWidth="1.7" android:strokeLineCap="round"
+            android:pathData="M44.0,48.5 H53.0 M46.0,46.2 v4.6 M48.5,46.2 v4.6 M51.0,46.2 v4.6" />
+    </group>
 </vector>
