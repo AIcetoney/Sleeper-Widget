@@ -15,8 +15,10 @@ class OpenSleeperActivity : Activity() {
         super.onCreate(savedInstanceState)
         val leagueId = intent.getStringExtra(EXTRA_LEAGUE)?.takeIf { it.isNotBlank() }
         val url = leagueId?.let { "https://sleeper.com/leagues/$it" } ?: "https://sleeper.com"
+        // Sleeper's league web links bounce out to the browser, so open the app itself.
+        // An explicit MAIN/LAUNCHER intent works even without package-visibility queries.
         val attempts = buildList {
-            if (leagueId != null) add(Intent(Intent.ACTION_VIEW, Uri.parse(url)).setPackage(PKG))
+            add(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setPackage(PKG))
             packageManager.getLaunchIntentForPackage(PKG)?.let { add(it) }
             add(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
         }
